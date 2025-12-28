@@ -1,0 +1,29 @@
+[tool.poetry]
+name = "aiogram-myself"
+version = "0.2.0"
+description = "Aiogram-like mini framework adapted for MAX messenger bot API"
+authors = ["recently_was_good <ustinovlev039@gmail.com>"]
+readme = "README.md"
+packages = [{ include = "aiogram_myself" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+# Keep aiohttp patched. Some older versions had request smuggling issues in the
+# pure-Python HTTP parser. Prefer installing the wheel with C extensions.
+aiohttp = ">=3.12.14,<4.0"
+redis = { version = "^5.0", optional = true }
+fastapi = { version = "^0.110", optional = true }
+uvicorn = { version = "^0.27", optional = true }
+
+[tool.poetry.extras]
+webhook = ["fastapi", "uvicorn"]
+redis = ["redis"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+pytest-asyncio = "^0.23"
